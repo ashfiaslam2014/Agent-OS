@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+*.log
+.DS_Store
+auth.json
+chat-history.db
+chat-history.db-shm
+chat-history.db-wal

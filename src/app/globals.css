@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #0a0a1a;
+  --bg-card: #12122a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-dark);
+  color: #e0e0e0;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+.bg-animated {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: linear-gradient(135deg, #0a0a1a 0%, #0f0f2e 25%, #0a0a1a 50%, #1a0a2e 75%, #0a0a1a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333366;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4444aa;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(18, 18, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Glass sidebar */
+.glass-sidebar {
+  background: rgba(10, 10, 26, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Type-colored glows */
+.glow-electric {
+  box-shadow: 0 0 20px rgba(247, 208, 44, 0.2), 0 0 40px rgba(247, 208, 44, 0.08);
+}
+.glow-fire {
+  box-shadow: 0 0 20px rgba(238, 129, 48, 0.2), 0 0 40px rgba(238, 129, 48, 0.08);
+}
+.glow-water {
+  box-shadow: 0 0 20px rgba(99, 144, 240, 0.2), 0 0 40px rgba(99, 144, 240, 0.08);
+}
+.glow-psychic {
+  box-shadow: 0 0 20px rgba(249, 85, 135, 0.2), 0 0 40px rgba(249, 85, 135, 0.08);
+}
+
+.glow-electric-hover:hover {
+  box-shadow: 0 0 30px rgba(247, 208, 44, 0.4), 0 0 60px rgba(247, 208, 44, 0.2);
+}
+.glow-fire-hover:hover {
+  box-shadow: 0 0 30px rgba(238, 129, 48, 0.4), 0 0 60px rgba(238, 129, 48, 0.2);
+}
+.glow-water-hover:hover {
+  box-shadow: 0 0 30px rgba(99, 144, 240, 0.4), 0 0 60px rgba(99, 144, 240, 0.2);
+}
+.glow-psychic-hover:hover {
+  box-shadow: 0 0 30px rgba(249, 85, 135, 0.4), 0 0 60px rgba(249, 85, 135, 0.2);
+}
+
+/* Pokemon type badges */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Pokeball spinner */
+.pokemon-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  position: relative;
+  animation: spin 1s linear infinite;
+}
+
+.pokemon-spinner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.pokemon-spinner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: currentColor;
+  opacity: 0.2;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Code editor */
+.code-editor {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  background: #0d0d1f;
+  color: #e0e0e0;
+  border: 1px solid #333366;
+  border-radius: 8px;
+  padding: 16px;
+  resize: vertical;
+  width: 100%;
+  min-height: 400px;
+  tab-size: 2;
+}
+
+.code-editor:focus {
+  outline: none;
+  border-color: #6666cc;
+  box-shadow: 0 0 10px rgba(102, 102, 204, 0.3);
+}
+
+/* Chat message bubbles */
+.chat-bubble {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  word-break: break-word;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.chat-bubble-user {
+  background: linear-gradient(135deg, #333366, #4444aa);
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-agent {
+  background: rgba(18, 18, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+  margin-right: auto;
+  border-bottom-left-radius: 4px;
+}
+
+/* Typing indicator */
+.typing-indicator span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 2px;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Status indicators */
+.status-online {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulseStatus 2s ease-in-out infinite;
+}
+
+@keyframes pulseStatus {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Circular avatar with glowing ring */
+.avatar-ring {
+  border-radius: 50%;
+  padding: 3px;
+  position: relative;
+}
+
+.avatar-ring::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--ring-color, #666), transparent, var(--ring-color, #666));
+  z-index: -1;
+  animation: rotateRing 3s linear infinite;
+}
+
+@keyframes rotateRing {
+  to { transform: rotate(360deg); }
+}
+
+/* 3D tilt card */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+/* Session list item */
+.session-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.session-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.session-item.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-web {
+  background: rgba(99, 144, 240, 0.2);
+  color: #6390F0;
+}
+
+.badge-telegram {
+  background: rgba(0, 136, 204, 0.2);
+  color: #0088cc;
+}
+
+/* Responsive sidebar */
+.sidebar-mobile-hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .sidebar-mobile-hidden {
+    display: flex;
+  }
+}

@@ -1,0 +1,17 @@
+www.ashketchum.online {
+    reverse_proxy localhost:3001
+
+    encode gzip zstd
+
+    # Security headers
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}
+
+# Also redirect apex domain
+ashketchum.online {
+    redir https://www.ashketchum.online{uri} permanent
+}

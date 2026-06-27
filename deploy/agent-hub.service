@@ -1,0 +1,16 @@
+[Unit]
+Description=Agent Hub — Pokemon AI Dashboard (Next.js)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/.hermes/agent-hub
+ExecStart=/usr/bin/npm start -- -p 3001
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target
